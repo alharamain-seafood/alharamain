@@ -241,5 +241,5 @@ const SITE_DATA = {
   },
 
   // بوكس الحرمين (قريبًا)
-  box: { enabled: true, title: "بوكس الحرمين", note: "قريبًا" },
+  box: { enabled: true, title: "بوكس الحرمين", note: "قريبًا", line: "انتظرونا في بوكس الحرمين", image: "box-blue.webp" },
 };

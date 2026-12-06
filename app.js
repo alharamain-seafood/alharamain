@@ -80,7 +80,7 @@ function viewHome() {
 
     <div class="wrap">
       ${X.ba}
-      ${D.box && D.box.enabled ? `<div class="hh-box"><div class="hh-boxc"><img src="assets/logo.webp" alt="" /></div><b>${esc(D.box.title)}</b><span class="soon">${esc(D.box.note)}</span></div>` : ""}
+      ${D.box && D.box.enabled ? `<div class="hh-box"><img class="hh-boximg" src="assets/${esc(D.box.image)}" alt="${esc(D.box.title)}" width="800" height="800" loading="lazy" decoding="async" /><span class="soon">${esc(D.box.note)}</span>${D.box.line ? `<b>${esc(D.box.line)}</b>` : ""}</div>` : ""}
       <nav class="hh-actions">
         <a class="hh-action" href="#/shop">
           <span class="ic">${IC.cart}</span><b>اطلب أونلاين<br />منتجاتك</b>
