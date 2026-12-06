@@ -394,6 +394,73 @@ function viewWholesale() {
     </div>`;
 }
 
+/* ---------- نبذة عن المصنع ---------- */
+function viewAbout() {
+  const f = D.factory;
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>${esc(f.aboutTitle || "نبذة عن المصنع")}</h2>
+        <div class="hh-about">
+          ${(f.about || []).map((t) => `<p>${esc(t)}</p>`).join("")}
+        </div>
+        <div class="hh-factory">
+          <h3>${esc(f.title)}</h3>
+          <p class="addr">${esc(f.address)}</p>
+          ${f.hours ? `<p class="hours">${esc(f.hours)}</p>` : ""}
+          ${f.mapUrl ? `<a class="hh-cta" href="${esc(f.mapUrl)}" target="_blank" rel="noopener">افتح الموقع على خرائط جوجل</a>` : ""}
+        </div>
+      </section>
+    </div>`;
+}
+
+/* ---------- اتصل بنا ---------- */
+function viewContact() {
+  const b = D.brand;
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>اتصل بنا</h2>
+        <div class="hh-contact">
+          <a class="hh-crow" href="tel:+${esc(b.phoneIntl)}"><span>اتصال</span><b dir="ltr">${esc(b.phoneDisplay)}</b></a>
+          <a class="hh-crow" href="https://wa.me/${esc(b.phoneIntl)}" target="_blank" rel="noopener"><span>واتساب</span><b dir="ltr">${esc(b.phoneDisplay)}</b></a>
+          <a class="hh-crow" href="${esc(b.facebook)}" target="_blank" rel="noopener"><span>فيسبوك</span><b>صفحة الحرمين</b></a>
+          <a class="hh-crow" href="${esc(b.instagram)}" target="_blank" rel="noopener"><span>انستجرام</span><b dir="ltr">@alharamain.sea.food</b></a>
+        </div>
+      </section>
+    </div>`;
+}
+
+/* ---------- القائمة الجانبية ---------- */
+(function () {
+  const items = [
+    ["#/shop", "اطلب منتجاتك أونلاين"],
+    ["#/locations", "أماكن توفر المنتجات"],
+    ["#/wholesale", "لطلبات الجملة"],
+    ["#/about", "نبذة عن المصنع"],
+    ["#/contact", "اتصل بنا"],
+  ];
+  const ov = document.createElement("div");
+  ov.className = "hh-overlay";
+  ov.hidden = true;
+  const dr = document.createElement("nav");
+  dr.className = "hh-drawer";
+  dr.setAttribute("aria-label", "القائمة");
+  dr.innerHTML = `<div class="hh-drawer-top"><b>القائمة</b><button id="menuClose" aria-label="إغلاق">✕</button></div>` +
+    items.map(([h, t]) => `<a href="${h}">${t}</a>`).join("");
+  document.body.appendChild(ov);
+  document.body.appendChild(dr);
+  const btn = document.getElementById("menuBtn");
+  window.hhMenu = function (open) {
+    dr.classList.toggle("open", open);
+    ov.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  btn.addEventListener("click", () => hhMenu(!dr.classList.contains("open")));
+  ov.addEventListener("click", () => hhMenu(false));
+  dr.addEventListener("click", (e) => { if (e.target.closest("a") || e.target.closest("#menuClose")) hhMenu(false); });
+})();
+
 /* ---------- الراوتر ---------- */
 function route() {
   clearInterval(slideTimer);
@@ -406,10 +473,12 @@ function route() {
   else if (h === "#/locations") viewLocations();
   else if (h.startsWith("#/locations/")) viewLocationGroup(h.split("/")[2]);
   else if (h === "#/wholesale") viewWholesale();
+  else if (h === "#/about") viewAbout();
+  else if (h === "#/contact") viewContact();
   else viewHome();
 
   const hb = document.getElementById("homeBtn");
-  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale)/.test(h));
+  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale|about|contact)/.test(h));
   renderCartCount();
 }
 

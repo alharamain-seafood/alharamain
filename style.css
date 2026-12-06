@@ -347,3 +347,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .hh-homebtn[hidden] { display: none; }
 .hh-homebtn { padding: 8px 11px; font-size: 14px; margin-inline-start: auto; }
 .hh-homebtn + .hh-cartbtn { margin-inline-start: 6px; }
+
+/* القائمة الجانبية */
+.hh-menubtn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; margin-inline-end: 8px; }
+.hh-overlay { position: fixed; inset: 0; background: rgba(2,18,36,0.55); z-index: 90; }
+.hh-overlay[hidden] { display: none; }
+.hh-drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(80vw, 320px); background: #fff; z-index: 100; transform: translateX(100%); transition: transform .25s ease; box-shadow: -8px 0 30px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow-y: auto; visibility: hidden; }
+.hh-drawer.open { transform: none; visibility: visible; }
+.hh-drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: linear-gradient(160deg, #062b52, #0a4d8c); color: #fff; font-size: 18px; }
+.hh-drawer-top button { background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; }
+.hh-drawer a { padding: 16px 20px; color: #062b52; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1px solid #e3ecf4; }
+.hh-drawer a:active { background: #eef5fb; }
+.hh-about p { font-size: 16px; line-height: 2; margin: 0 0 10px; color: #1c3550; }
+.hh-sec .hh-factory h3 { font-size: 17px; margin: 18px 0 6px; }
+.hh-contact { display: flex; flex-direction: column; gap: 10px; }
+.hh-crow { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(10,77,140,0.10); color: #062b52; text-decoration: none; }
+.hh-crow span { color: #0a4d8c; font-weight: 800; }
+@media (max-width: 420px) { .hh-header-in .hh-cartbtn { padding: 8px 10px; font-size: 13px; } }
