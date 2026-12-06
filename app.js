@@ -51,7 +51,7 @@ function esc(s) {
 /* ---------- الصفحة الرئيسية ---------- */
 function viewHome() {
   const slides = D.banners.map((b, i) => `
-    <div class="hh-slide g${i % 3}${b.image ? " img" : ""}${i === 0 ? " active" : ""}" ${b.image ? `style="background-image:url('assets/banners/${esc(b.image)}')"` : ""}>
+    <div class="hh-slide g${i % 3}${b.image ? " img" : ""}${i === 0 ? " active" : ""}" ${b.image ? (i === 0 ? `style="background-image:url('assets/banners/${esc(b.image)}')"` : `data-bg="assets/banners/${esc(b.image)}"`) : ""}>
       <h1>${esc(b.title)}</h1>
       <p>${esc(b.subtitle)}</p>
     </div>`).join("");
@@ -62,7 +62,7 @@ function viewHome() {
   const videos = D.videos.map((v) => `
     <figure class="hh-video">
       ${v.src
-        ? `<video controls autoplay muted loop playsinline preload="metadata" src="assets/videos/${esc(v.src)}"></video>`
+        ? `<div class="vv"${v.ar ? ` style="aspect-ratio:${esc(v.ar)}"` : ""}><video controls muted loop playsinline preload="none" data-src="assets/videos/${esc(v.src)}"${v.poster ? ` data-poster="assets/videos/${esc(v.poster)}"` : ""}></video><button class="vplay" onclick="playVideo(this)" aria-label="شغّل الفيديو">${IC.play}</button></div>`
         : `<div class="ph"><span class="play">${IC.play}</span><span>الفيديو هيتضاف هنا</span></div>`}
       <figcaption>${esc(v.title)}</figcaption>
     </figure>`).join("");
@@ -87,8 +87,13 @@ function viewHome() {
       </nav>
 
       <section class="hh-sec">
-        <h2>فيديوهات</h2>
-        ${videos}
+        <div class="hh-videos">${videos}</div>
+      </section>
+
+      <section class="hh-sec">
+        <h2>اطلب أونلاين منتجاتك</h2>
+        <div class="hh-grid">${productCards()}</div>
+        <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وسجّل طلبك — الطلب بيوصلنا واتساب مباشرة.</p>
       </section>
 
       <section class="hh-sec">
@@ -108,19 +113,68 @@ function viewHome() {
           </a>
         </div>
       </section>
+
+      ${D.factory && D.factory.address ? `
+      <section class="hh-sec">
+        <h2>${esc(D.factory.title)}</h2>
+        <div class="hh-factory">
+          <span class="pin">${IC.pin}</span>
+          <p class="addr">${esc(D.factory.address)}</p>
+          ${D.factory.hours ? `<p class="hours">${esc(D.factory.hours)}</p>` : ""}
+          ${D.factory.mapUrl ? `<a class="hh-cta" href="${esc(D.factory.mapUrl)}" target="_blank" rel="noopener">افتح الموقع على خرائط جوجل</a>` : ""}
+        </div>
+      </section>` : ""}
     </div>`;
 
   startSlider();
+  lazyPosters();
+}
+
+/* الفيديوهات: بوستر خفيف يتحمّل قرب الظهور، والفيديو نفسه عند الضغط بس */
+function lazyPosters() {
+  const vids = document.querySelectorAll(".hh-video video[data-poster]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          const v = e.target;
+          if (!v.poster) v.poster = v.dataset.poster;
+          io.unobserve(v);
+        }
+      });
+    }, { rootMargin: "400px" });
+    vids.forEach((v) => io.observe(v));
+  } else {
+    vids.forEach((v) => { v.poster = v.dataset.poster; });
+  }
+}
+
+function playVideo(btn) {
+  const v = btn.parentElement.querySelector("video");
+  if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+  if (!v.getAttribute("src")) v.src = v.dataset.src;
+  v.load();
+  const pr = v.play();
+  if (pr && pr.catch) pr.catch(() => {});
+  btn.remove();
 }
 
 /* ---------- سلايدر البانرات ---------- */
 let slideIdx = 0, slideTimer = null;
+
+function ensureSlideBg(s) {
+  if (s && s.dataset && s.dataset.bg && !s.style.backgroundImage) {
+    s.style.backgroundImage = "url('" + s.dataset.bg + "')";
+  }
+}
 
 function goSlide(i) {
   const slides = document.querySelectorAll(".hh-slide");
   const dots = document.querySelectorAll(".hh-dots button");
   if (!slides.length) return;
   slideIdx = (i + slides.length) % slides.length;
+  ensureSlideBg(slides[slideIdx]);
+  ensureSlideBg(slides[(slideIdx + 1) % slides.length]);
   slides.forEach((s, j) => s.classList.toggle("active", j === slideIdx));
   dots.forEach((d, j) => d.classList.toggle("on", j === slideIdx));
 }
@@ -131,11 +185,11 @@ function startSlider() {
 }
 
 /* ---------- صفحة المنتجات ---------- */
-function viewShop() {
-  const cards = D.products.filter((p) => p.available).map((p) => `
+function productCards() {
+  return D.products.filter((p) => p.available).map((p) => `
     <article class="hh-card">
       <div class="thumb">
-        ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
+        ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
       </div>
       <div class="body">
         <b>${esc(p.name)}</b>
@@ -147,12 +201,14 @@ function viewShop() {
         <button class="hh-add" id="add-${esc(p.id)}" onclick="addToCart('${esc(p.id)}')">أضف للسلة</button>
       </div>
     </article>`).join("");
+}
 
+function viewShop() {
   app.innerHTML = `
     <div class="wrap">
       <section class="hh-sec">
         <h2>اطلب أونلاين منتجاتك</h2>
-        <div class="hh-grid">${cards}</div>
+        <div class="hh-grid">${productCards()}</div>
         <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وسجّل طلبك — الطلب بيوصلنا واتساب مباشرة.</p>
       </section>
     </div>`;
@@ -325,7 +381,7 @@ function viewWholesale() {
       <section class="hh-sec">
         <h2>${esc(w.title)}</h2>
         <figure class="hh-whero">
-          <img src="assets/${esc(w.image)}" alt="طلبات الجملة - الحرمين" />
+          <img src="assets/${esc(w.image)}" alt="طلبات الجملة - الحرمين" loading="lazy" decoding="async" />
           <figcaption class="hh-whero-txt">
             <b>لطلبيات الجملة</b>
             <span>للاتصال وحجز طلبياتك</span>
@@ -352,6 +408,8 @@ function route() {
   else if (h === "#/wholesale") viewWholesale();
   else viewHome();
 
+  const hb = document.getElementById("homeBtn");
+  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale)/.test(h));
   renderCartCount();
 }
 
