@@ -456,3 +456,6 @@ html, body { overflow-x: hidden; }
 
 .hh-boximg { width: min(78%, 340px); height: auto; border-radius: 18px; box-shadow: 0 8px 24px rgba(10,77,140,.2); display: block; }
 .hh-box b { font-size: 17px; }
+.hh-boximg { aspect-ratio: 1 / 1; object-fit: cover; }
+.hh-box { margin-bottom: 20px; }
+.hh-box + .hh-actions { margin-top: 14px; }
