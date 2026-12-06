@@ -20,9 +20,9 @@ const SITE_DATA = {
   // البانرات المتحركة أعلى الصفحة الرئيسية (3 بانرات بتتبدل تلقائيًا)
   // image: اسم ملف الصورة داخل assets/banners، أو null للخلفية اللونية فقط
   banners: [
-    { title: "أسماك مجمّدة بجودة المصنع", subtitle: "تجميد فوري يحافظ على الطزاجة", image: "b1.jpg" },
-    { title: "منتجاتنا في الهايبرات والمحلات", subtitle: "متواجدين في كل أنحاء الإسكندرية", image: "b2.jpg" },
-    { title: "اطلب أونلاين دلوقتي", subtitle: "اختار منتجاتك وابعت طلبك واتساب", image: "b3.jpg" },
+    { title: "أسماك مجمّدة بجودة المصنع", subtitle: "تجميد فوري يحافظ على الطزاجة", image: "b1.webp" },
+    { title: "منتجاتنا في الهايبرات والمحلات", subtitle: "متواجدين في كل أنحاء الإسكندرية", image: "b2.webp" },
+    { title: "اطلب أونلاين دلوقتي", subtitle: "اختار منتجاتك وابعت طلبك واتساب", image: "b3.webp" },
   ],
 
   // المنتجات — الاسم من باكدج المنتج زي ما هو مطبوع بالظبط
@@ -31,25 +31,25 @@ const SITE_DATA = {
   // image: اسم ملف الصورة داخل assets/products
   // available: خليه false لو المنتج نفد مؤقتًا
   products: [
-    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "",      price: 0, image: "kalamari-hal2at.jpg",  available: true },
-    { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "",      price: 0, image: "kalamari-aqma3.jpg",   available: true },
-    { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "",      price: 0, image: "sabit-kamel.jpg",      available: true },
-    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.jpg",    available: true },
-    { id: "p5",  name: "سبيط بلدي مجمد — بيض",        desc: "", weight: "",      price: 0, image: "sabit-beed.jpg",       available: true },
-    { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.jpg", available: true },
-    { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.jpg",           available: true },
-    { id: "p8",  name: "شوربة سي فود",                desc: "", weight: "",      price: 0, image: "shorbet-seafood.jpg",  available: true },
-    { id: "p9",  name: "طاجن سي فود",                 desc: "", weight: "",      price: 0, image: "tagen-seafood.jpg",    available: true },
-    { id: "p10", name: "برجر جمبري",                  desc: "", weight: "", price: 0, image: "burger-gambari.jpg",   available: true },
-    { id: "p11", name: "برجر ميكس سمك",               desc: "", weight: "", price: 0, image: "burger-mix-fish.jpg",  available: true },
-    { id: "p12", name: "برجر تونة",                   desc: "", weight: "", price: 0, image: "burger-tuna.jpg",      available: true },
+    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "",      price: 0, image: "kalamari-hal2at.webp",  available: true },
+    { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "",      price: 0, image: "kalamari-aqma3.webp",   available: true },
+    { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "",      price: 0, image: "sabit-kamel.webp",      available: true },
+    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.webp",    available: true },
+    { id: "p5",  name: "سبيط بلدي مجمد — بيض",        desc: "", weight: "",      price: 0, image: "sabit-beed.webp",       available: true },
+    { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.webp", available: true },
+    { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.webp",           available: true },
+    { id: "p8",  name: "شوربة سي فود",                desc: "", weight: "",      price: 0, image: "shorbet-seafood.webp",  available: true },
+    { id: "p9",  name: "طاجن سي فود",                 desc: "", weight: "",      price: 0, image: "tagen-seafood.webp",    available: true },
+    { id: "p10", name: "برجر جمبري",                  desc: "", weight: "", price: 0, image: "burger-gambari.webp",   available: true },
+    { id: "p11", name: "برجر ميكس سمك",               desc: "", weight: "", price: 0, image: "burger-mix-fish.webp",  available: true },
+    { id: "p12", name: "برجر تونة",                   desc: "", weight: "", price: 0, image: "burger-tuna.webp",      available: true },
   ],
 
   // فيديوهات الصفحة الرئيسية
   // src: اسم ملف الفيديو داخل assets/videos، أو null مؤقتًا (يظهر مكان محجوز)
   videos: [
-    { title: "تعرّف على هوية براند الحرمين", src: "v2.mp4" },
-    { title: "جولة من داخل مصنعنا",          src: "v1.mp4" },
+    { title: "تعرّف على هوية براند الحرمين", src: "v2.mp4", poster: "p2.webp", ar: "558 / 848" },
+    { title: "جولة من داخل مصنعنا",          src: "v1.mp4", poster: "p1.webp", ar: "478 / 850" },
   ],
 
   // أماكن توفر المنتجات — 4 مجموعات، كل مجموعة فيها محلات/هايبرات
@@ -122,9 +122,17 @@ const SITE_DATA = {
     },
   ],
   // صفحة الجملة — الصورة المعتمدة + رقم التليفون يظهر فوقها
+  // سكشن المصنع أسفل الصفحة الرئيسية — يظهر فقط لو address مش فاضي
+  factory: {
+    title: "عنوان مصنعنا",
+    address: "برج العرب جنوب المنطقة الصناعية الثالثة بلوك 3 قطعتي 18 , 19",
+    hours: "مواعيد العمل: السبت إلى الخميس — من 8:30 ص إلى 8:30 م",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8+%D8%AC%D9%86%D9%88%D8%A8+%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9+%D8%A8%D9%84%D9%88%D9%83+3+%D9%82%D8%B7%D8%B9%D8%AA%D9%8A+18+19",
+  },
+
   wholesale: {
     title: "طلبات الجملة",
-    image: "wholesale.jpg",
+    image: "wholesale.webp",
     phoneDisplay: "01027775537",
     text: "لطلبات الجملة للمحلات والهايبرات والمطاعم، تواصل معانا مباشرة وهنجهزلك عرض سعر.",
   },
