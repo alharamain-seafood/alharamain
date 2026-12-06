@@ -114,6 +114,8 @@ function viewHome() {
         </div>
       </section>
 
+      ${homeExtras()}
+
       ${D.factory && D.factory.address ? `
       <section class="hh-sec">
         <h2>${esc(D.factory.title)}</h2>
@@ -128,6 +130,7 @@ function viewHome() {
 
   startSlider();
   lazyPosters();
+  initExtras();
 }
 
 /* الفيديوهات: بوستر خفيف يتحمّل قرب الظهور، والفيديو نفسه عند الضغط بس */
@@ -422,13 +425,94 @@ function viewContact() {
       <section class="hh-sec">
         <h2>اتصل بنا</h2>
         <div class="hh-contact">
-          <a class="hh-crow" href="tel:+${esc(b.phoneIntl)}"><span>اتصال</span><b dir="ltr">${esc(b.phoneDisplay)}</b></a>
-          <a class="hh-crow" href="https://wa.me/${esc(b.phoneIntl)}" target="_blank" rel="noopener"><span>واتساب</span><b dir="ltr">${esc(b.phoneDisplay)}</b></a>
-          <a class="hh-crow" href="${esc(b.facebook)}" target="_blank" rel="noopener"><span>فيسبوك</span><b>صفحة الحرمين</b></a>
-          <a class="hh-crow" href="${esc(b.instagram)}" target="_blank" rel="noopener"><span>انستجرام</span><b dir="ltr">@alharamain.sea.food</b></a>
+          <a class="hh-crow" href="tel:+${esc(b.phoneIntl)}"><span>اتصال</span><b dir="ltr">${esc(b.phoneDisplay)}</b><i class="go">‹</i></a>
+          <a class="hh-crow" href="https://wa.me/${esc(b.phoneIntl)}" target="_blank" rel="noopener"><span>واتساب</span><b dir="ltr">${esc(b.phoneDisplay)}</b><i class="go">‹</i></a>
+          <a class="hh-crow" href="${esc(b.facebook)}" target="_blank" rel="noopener"><span>فيسبوك</span><b>صفحة الحرمين</b><i class="go">‹</i></a>
+          <a class="hh-crow" href="${esc(b.instagram)}" target="_blank" rel="noopener"><span>انستجرام</span><b dir="ltr">@alharamain.sea.food</b><i class="go">‹</i></a>
         </div>
       </section>
     </div>`;
+}
+
+/* ---------- أقسام اختيارية (بتظهر لما enabled = true في data.js) ---------- */
+function starsText(n) { return "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n)); }
+
+function homeExtras() {
+  let h = "";
+  const ba = D.beforeAfter;
+  if (ba && ba.enabled && ba.beforeImage && ba.afterImage) {
+    h += `<section class="hh-sec"><h2>${esc(ba.title)}</h2>
+      <div class="hh-ba" id="hhBA" dir="ltr" style="--pos:50%">
+        <img class="ba-img" src="assets/ba/${esc(ba.afterImage)}" alt="${esc(ba.afterLabel)}" loading="lazy" decoding="async" />
+        <div class="ba-before"><img class="ba-img" src="assets/ba/${esc(ba.beforeImage)}" alt="${esc(ba.beforeLabel)}" loading="lazy" decoding="async" /></div>
+        <span class="ba-tag ba-l">${esc(ba.beforeLabel)}</span><span class="ba-tag ba-r">${esc(ba.afterLabel)}</span>
+        <div class="ba-line"><span class="ba-knob">&#8596;</span></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد" />
+      </div></section>`;
+  }
+  const rv = D.reviews;
+  if (rv && rv.enabled && rv.items && rv.items.length) {
+    h += `<section class="hh-sec"><h2>${esc(rv.title)}</h2>
+      <div class="hh-rev" id="hhRev">${rv.items.map((r, i) => `
+        <figure class="hh-revcard${i === 0 ? " on" : ""}">
+          <div class="stars" aria-label="${r.stars} من 5">${starsText(r.stars)}</div>
+          <blockquote>${esc(r.text)}</blockquote>
+          <figcaption><b>${esc(r.name)}</b><span>${esc(r.product)}</span></figcaption>
+        </figure>`).join("")}
+        <div class="hh-revdots">${rv.items.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div>
+      </div></section>`;
+  }
+  const rc = D.recipes;
+  if (rc && rc.enabled && rc.items && rc.items.length) {
+    h += `<section class="hh-sec"><h2>${esc(rc.title)}</h2>
+      <div class="hh-rgrid">${rc.items.slice(0, 3).map(recipeCard).join("")}</div>
+      <p style="text-align:center"><a class="hh-cta" href="#/recipes">كل الوصفات</a></p></section>`;
+  }
+  return h;
+}
+
+function recipeCard(r) {
+  return `<a class="hh-rcard" href="#/recipe/${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(r.intro)}</span><em>اقرأ الوصفة ‹</em></a>`;
+}
+
+function initExtras() {
+  const ba = document.getElementById("hhBA");
+  if (ba) {
+    const rng = ba.querySelector(".ba-range");
+    const set = () => ba.style.setProperty("--pos", rng.value + "%");
+    rng.addEventListener("input", set); set();
+  }
+  const rv = document.getElementById("hhRev");
+  if (rv) {
+    const cards = rv.querySelectorAll(".hh-revcard"), dots = rv.querySelectorAll(".hh-revdots i");
+    let i = 0;
+    clearInterval(window.__revT);
+    window.__revT = setInterval(() => {
+      if (!document.getElementById("hhRev")) { clearInterval(window.__revT); return; }
+      i = (i + 1) % cards.length;
+      cards.forEach((c, j) => c.classList.toggle("on", j === i));
+      dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    }, 5000);
+  }
+}
+
+function viewRecipes() {
+  const rc = D.recipes;
+  app.innerHTML = `<div class="wrap"><section class="hh-sec"><h2>${esc(rc.title)}</h2>
+    <div class="hh-rgrid">${rc.items.map(recipeCard).join("")}</div></section></div>`;
+}
+
+function viewRecipe(id) {
+  const r = (D.recipes.items || []).find((x) => x.id === id);
+  if (!r) { viewRecipes(); return; }
+  app.innerHTML = `<div class="wrap"><article class="hh-sec hh-article">
+    <h2>${esc(r.title)}</h2>
+    <p class="intro">${esc(r.intro)}</p>
+    <h3>المكونات</h3><ul>${r.ingredients.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h3>الطريقة</h3><ol>${r.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="tip"><b>نصيحة:</b> ${esc(r.tip)}</div>
+    <p style="text-align:center"><a class="hh-cta" href="#/recipes">باقي الوصفات</a></p>
+  </article></div>`;
 }
 
 /* ---------- القائمة الجانبية ---------- */
@@ -440,6 +524,7 @@ function viewContact() {
     ["#/about", "نبذة عن المصنع"],
     ["#/contact", "اتصل بنا"],
   ];
+  if (D.recipes && D.recipes.enabled) items.splice(4, 0, ["#/recipes", "وصفات مع الحرمين"]);
   const ov = document.createElement("div");
   ov.className = "hh-overlay";
   ov.hidden = true;
@@ -474,11 +559,13 @@ function route() {
   else if (h.startsWith("#/locations/")) viewLocationGroup(h.split("/")[2]);
   else if (h === "#/wholesale") viewWholesale();
   else if (h === "#/about") viewAbout();
+  else if (h === "#/recipes" && D.recipes && D.recipes.enabled) viewRecipes();
+  else if (h.startsWith("#/recipe/") && D.recipes && D.recipes.enabled) viewRecipe(h.split("/")[2]);
   else if (h === "#/contact") viewContact();
   else viewHome();
 
   const hb = document.getElementById("homeBtn");
-  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale|about|contact)/.test(h));
+  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale|about|contact|recipes|recipe)/.test(h));
   renderCartCount();
 }
 
