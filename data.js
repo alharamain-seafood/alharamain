@@ -31,13 +31,13 @@ const SITE_DATA = {
   // image: اسم ملف الصورة داخل assets/products
   // available: خليه false لو المنتج نفد مؤقتًا
   products: [
-    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "",      price: 0, image: "kalamari-hal2at.webp",  available: true },
+    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "",      price: 0, image: "kalamari-hal2at.webp",  available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "kalamari-mo2ale" },
     { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "",      price: 0, image: "kalamari-aqma3.webp",   available: true },
     { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "",      price: 0, image: "sabit-kamel.webp",      available: true },
-    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.webp",    available: true },
+    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.webp",    available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "sabit-salsa" },
     { id: "p5",  name: "سبيط بلدي مجمد — بيض",        desc: "", weight: "",      price: 0, image: "sabit-beed.webp",       available: true },
-    { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.webp", available: true },
-    { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.webp",           available: true },
+    { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.webp", available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "gambari-tome" },
+    { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.webp",           available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "salmon-oven" },
     { id: "p8",  name: "شوربة سي فود",                desc: "", weight: "",      price: 0, image: "shorbet-seafood.webp",  available: true },
     { id: "p9",  name: "طاجن سي فود",                 desc: "", weight: "",      price: 0, image: "tagen-seafood.webp",    available: true },
     { id: "p10", name: "برجر جمبري",                  desc: "", weight: "", price: 0, image: "burger-gambari.webp",   available: true },
@@ -223,4 +223,20 @@ const SITE_DATA = {
       },
     ],
   },
+
+  // الأسئلة الشائعة (عامة — أضف أسئلة التوصيل والحد الأدنى بعد ما تتحدد)
+  faq: {
+    enabled: true,
+    title: "أسئلة شائعة",
+    items: [
+      { q: "إزاي أفك المنتج المجمد؟", a: "فكّه في التلاجة من الليلة اللي قبلها، وصفّيه وناشفه كويس قبل الطبخ، زي ما في وصفاتنا." },
+      { q: "أحفظ المنتج إزاي؟", a: "سيبه متجمد لحد ما تستخدمه. وبعد ما يتفك استخدمه ومتعيدش تجميده." },
+      { q: "إزاي أطلب؟", a: "من صفحة الطلب اختار منتجاتك وأضفها للسلة، وبعدين ابعت الطلب واتساب وهنتواصل معاك." },
+      { q: "فين ألاقي منتجاتكم؟", a: "في صفحة \"أماكن توفر منتجاتنا\" هتلاقي الهايبرات والمحلات في الإسكندرية." },
+      { q: "عندكم طلبات جملة؟", a: "أيوه، تواصل معانا واتساب وهنجهزلك عرض سعر." },
+    ],
+  },
+
+  // بوكس الحرمين (قريبًا)
+  box: { enabled: true, title: "بوكس الحرمين", note: "قريبًا" },
 };

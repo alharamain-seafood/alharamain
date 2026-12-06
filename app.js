@@ -18,10 +18,12 @@ const IC = {
 
 /* ---------- السلة (تحفظ على جهاز العميل) ---------- */
 let cart = {};
-try { cart = JSON.parse(localStorage.getItem("hh_cart") || "{}"); } catch (e) { cart = {}; }
+try { cart = JSON.parse(localStorage.getItem("hh_cart2") || "{}"); } catch (e) { cart = {}; }
+try { localStorage.removeItem("hh_cart"); } catch (e) {}
+Object.keys(cart).forEach((id) => { if (!D.products.some((p) => p.id === id) || !(cart[id] > 0)) delete cart[id]; });
 
 function saveCart() {
-  localStorage.setItem("hh_cart", JSON.stringify(cart));
+  localStorage.setItem("hh_cart2", JSON.stringify(cart));
   renderCartCount();
 }
 
@@ -38,6 +40,8 @@ function cartPriceTotal() {
 
 function renderCartCount() {
   document.getElementById("cartCount").textContent = cartCountTotal();
+  const cb = document.getElementById("cartBarCount");
+  if (cb) cb.textContent = cartCountTotal();
 }
 
 function priceText(p) {
@@ -67,6 +71,7 @@ function viewHome() {
       <figcaption>${esc(v.title)}</figcaption>
     </figure>`).join("");
 
+  const X = homeParts();
   app.innerHTML = `
     <section class="hh-hero">
       <div id="hhSlides">${slides}</div>
@@ -74,6 +79,8 @@ function viewHome() {
     </section>
 
     <div class="wrap">
+      ${X.ba}
+      ${D.box && D.box.enabled ? `<div class="hh-box"><div class="hh-boxc"><img src="assets/logo.webp" alt="" /></div><b>${esc(D.box.title)}</b><span class="soon">${esc(D.box.note)}</span></div>` : ""}
       <nav class="hh-actions">
         <a class="hh-action" href="#/shop">
           <span class="ic">${IC.cart}</span><b>اطلب أونلاين<br />منتجاتك</b>
@@ -90,11 +97,17 @@ function viewHome() {
         <div class="hh-videos">${videos}</div>
       </section>
 
+      ${X.ft}
+
       <section class="hh-sec">
         <h2>اطلب أونلاين منتجاتك</h2>
         <div class="hh-grid">${productCards()}</div>
-        <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وسجّل طلبك — الطلب بيوصلنا واتساب مباشرة.</p>
+        <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وابعت طلبك: الطلب بيوصلنا واتساب مباشرة.</p>
       </section>
+
+      ${X.rv}
+      ${X.rc}
+      ${X.fq}
 
       <section class="hh-sec">
         <h2>تابعنا وتواصل معانا</h2>
@@ -113,8 +126,6 @@ function viewHome() {
           </a>
         </div>
       </section>
-
-      ${homeExtras()}
 
       ${D.factory && D.factory.address ? `
       <section class="hh-sec">
@@ -188,9 +199,31 @@ function startSlider() {
 }
 
 /* ---------- صفحة المنتجات ---------- */
+function featuredIds() {
+  const f = D.featured && D.featured.items ? D.featured.items : [];
+  return f.map((i) => (i.link || "").split("/").pop());
+}
+function prodCats(p) {
+  const c = [];
+  if (p.name.includes("سمك") || p.name.includes("سالمون") || p.name.includes("بريون")) c.push("fish");
+  if (p.name.includes("جمبري")) c.push("shrimp");
+  if (p.name.includes("كاليماري")) c.push("cal");
+  if (featuredIds().includes(p.id)) c.push("feat");
+  return c.join(" ");
+}
+function filterProducts(cat, btn) {
+  document.querySelectorAll(".hh-filter button").forEach((b) => b.classList.toggle("on", b === btn));
+  document.querySelectorAll("#shopGrid .hh-card").forEach((el) => { el.hidden = !(cat === "all" || (el.dataset.cats || "").split(" ").includes(cat)); });
+}
+function shareProduct(id) {
+  const p = D.products.find((x) => x.id === id);
+  if (!p) return;
+  const url = location.href.split("#")[0] + "#/shop/" + id;
+  window.open("https://wa.me/?text=" + encodeURIComponent(p.name + " من الحرمين\n" + url), "_blank", "noopener");
+}
 function productCards() {
   return D.products.filter((p) => p.available).map((p) => `
-    <article class="hh-card" id="prod-${esc(p.id)}">
+    <article class="hh-card" id="prod-${esc(p.id)}" data-cats="${prodCats(p)}">
       <div class="thumb">
         ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
       </div>
@@ -201,7 +234,9 @@ function productCards() {
           ${p.weight ? `<span class="w">${esc(p.weight)}</span>` : `<span></span>`}
           ${p.price > 0 ? `<span class="p">${priceText(p.price)}</span>` : ""}
         </div>` : ""}
+        ${p.tip ? `<div class="hh-tip">${esc(p.tip)}${p.recipe ? ` · <a href="#/recipe/${esc(p.recipe)}">الوصفة</a>` : ""}</div>` : ""}
         <button class="hh-add" id="add-${esc(p.id)}" onclick="addToCart('${esc(p.id)}')">أضف للسلة</button>
+        <button class="hh-share" onclick="shareProduct('${esc(p.id)}')">شارك المنتج</button>
       </div>
     </article>`).join("");
 }
@@ -211,7 +246,8 @@ function viewShop() {
     <div class="wrap">
       <section class="hh-sec">
         <h2>اطلب أونلاين منتجاتك</h2>
-        <div class="hh-grid">${productCards()}</div>
+        <div class="hh-filter"><button class="on" onclick="filterProducts('all',this)">الكل</button><button onclick="filterProducts('fish',this)">سمك</button><button onclick="filterProducts('shrimp',this)">جمبري</button><button onclick="filterProducts('cal',this)">كاليماري</button><button onclick="filterProducts('feat',this)">مميز</button></div>
+        <div class="hh-grid" id="shopGrid">${productCards()}</div>
         <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وسجّل طلبك — الطلب بيوصلنا واتساب مباشرة.</p>
       </section>
     </div>`;
@@ -285,7 +321,7 @@ function viewCart() {
           </div>
         </form>
 
-        <button class="hh-order" onclick="submitOrder()">${IC.chat} سجّل طلبك عبر واتساب</button>
+        <button class="hh-order" onclick="submitOrder()">${IC.chat} ابعت الطلب عبر واتساب</button>
         <p class="hh-hint">أول ما تضغط، هيتحوّل طلبك كاملًا (المنتجات + بياناتك) في رسالة واتساب لرقمنا ${esc(D.brand.phoneDisplay)} — دوس إرسال بس.</p>
       </section>
     </div>`;
@@ -437,7 +473,8 @@ function viewContact() {
 /* ---------- أقسام اختيارية (بتظهر لما enabled = true في data.js) ---------- */
 function starsText(n) { return "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n)); }
 
-function homeExtras() {
+function homeParts() {
+  const P = {};
   let h = "";
   const ba = D.beforeAfter;
   if (ba && ba.enabled && ba.beforeImage && ba.afterImage) {
@@ -450,6 +487,7 @@ function homeExtras() {
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد" />
       </div></section>`;
   }
+  P.ba = h; h = "";
   const ft = D.featured;
   if (ft && ft.enabled && ft.items && ft.items.length) {
     h += `<section class="hh-sec"><h2>${esc(ft.title)}</h2>
@@ -457,6 +495,7 @@ function homeExtras() {
         <a class="hh-fcard" href="${esc(p.link || "#/shop")}"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="720" height="720" /><b>${esc(p.name)}</b></a>`).join("")}
       </div></section>`;
   }
+  P.ft = h; h = "";
   const rv = D.reviews;
   if (rv && rv.enabled && rv.items && rv.items.length) {
     h += `<section class="hh-sec"><h2>${esc(rv.title)}</h2>
@@ -469,13 +508,30 @@ function homeExtras() {
         <div class="hh-revdots">${rv.items.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div>
       </div></section>`;
   }
+  P.rv = h; h = "";
   const rc = D.recipes;
   if (rc && rc.enabled && rc.items && rc.items.length) {
     h += `<section class="hh-sec"><h2>${esc(rc.title)}</h2>
       <div class="hh-rgrid">${rc.items.slice(0, 3).map(recipeCard).join("")}</div>
       <p style="text-align:center"><a class="hh-cta" href="#/recipes">كل الوصفات</a></p></section>`;
   }
-  return h;
+  P.rc = todayRecipe() + h; h = "";
+  const fq = D.faq;
+  if (fq && fq.enabled && fq.items && fq.items.length) {
+    h += `<section class="hh-sec"><h2>${esc(fq.title)}</h2><div class="hh-faq">${fq.items.map((f) => `
+      <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>`;
+  }
+  P.fq = h;
+  return P;
+}
+
+function todayRecipe() {
+  const rc = D.recipes;
+  if (!(rc && rc.enabled && rc.items && rc.items.length)) return "";
+  const day = Math.floor((Date.now() + 2 * 3600 * 1000) / 86400000);
+  const r = rc.items[day % rc.items.length];
+  return `<section class="hh-sec"><h2>وصفة اليوم</h2>
+    <a class="hh-today" href="#/recipe/${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(r.intro || "")}</span><em>شوف الوصفة ‹</em></a></section>`;
 }
 
 function recipeCard(r) {
@@ -584,3 +640,42 @@ route();
 document.getElementById("brandName").textContent = D.brand.nameAr;
 document.getElementById("brandNameEn").textContent = D.brand.nameEn;
 document.getElementById("footBrand").textContent = D.brand.nameAr + " — " + D.brand.nameEn;
+
+
+/* زر واتساب العائم */
+(function () {
+  const b = document.createElement("a");
+  b.className = "hh-wafab";
+  b.href = "https://wa.me/" + D.brand.phoneIntl;
+  b.target = "_blank"; b.rel = "noopener";
+  b.setAttribute("aria-label", "اطلب دلوقتي على واتساب");
+  b.innerHTML = IC.chat + "<span>اطلب دلوقتي</span>";
+  document.body.appendChild(b);
+})();
+
+/* شريط السلة السفلي (موبايل) */
+(function () {
+  const b = document.createElement("a");
+  b.className = "hh-cartbar";
+  b.href = "#/cart";
+  b.innerHTML = IC.cart + '<span>السلة</span><b id="cartBarCount">0</b>';
+  document.body.appendChild(b);
+})();
+
+/* حركات خفيفة عند النزول */
+function addWaves() {
+  document.querySelectorAll("#app .hh-wave").forEach((w) => w.remove());
+  if (!(location.hash === "" || location.hash === "#" || location.hash === "#/")) return;
+  const secs = [...document.querySelectorAll("#app .wrap > .hh-sec")];
+  secs.forEach((s, i) => { if (i > 0) { const w = document.createElement("div"); w.className = "hh-wave"; w.setAttribute("aria-hidden", "true"); s.parentNode.insertBefore(w, s); } });
+}
+function initReveal() {
+  addWaves();
+  const els = document.querySelectorAll("#app .hh-sec, #app .hh-box, #app .hh-actions");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+  els.forEach((el) => { el.classList.add("rv"); io.observe(el); });
+  setTimeout(() => els.forEach((el) => el.classList.add("in")), 2500);
+}
+window.addEventListener("hashchange", () => setTimeout(initReveal, 0));
+initReveal();

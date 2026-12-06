@@ -413,3 +413,43 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @media (min-width: 700px) { .hh-feat { grid-template-columns: repeat(3, 1fr); } .hh-feat .hh-fcard:first-child { grid-column: auto; } }
 
 .hh-hl { outline: 3px solid #29b6f6; outline-offset: 2px; }
+
+/* بوكس الحرمين */
+.hh-box { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 22px 0 6px; }
+.hh-boxc { width: 150px; height: 150px; border-radius: 50%; background: #fff; border: 4px solid #29b6f6; box-shadow: 0 6px 20px rgba(10,77,140,.18); display: flex; align-items: center; justify-content: center; }
+.hh-boxc img { width: 98px; height: 98px; object-fit: contain; }
+.hh-box b { font-size: 20px; color: #0a4d8c; }
+.hh-box .soon { background: #e8f4fc; color: #0a7fc4; font-weight: 800; font-size: 14px; padding: 3px 16px; border-radius: 20px; }
+/* واتساب عائم */
+.hh-wafab { position: fixed; bottom: 16px; left: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; background: #25d366; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; padding: 11px 16px; border-radius: 30px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.hh-wafab svg { width: 22px; height: 22px; }
+body { padding-bottom: 76px; }
+/* نصيحة المنتج */
+.hh-tip { font-size: 12.5px; color: #355069; background: #eef6fc; border-radius: 8px; padding: 5px 8px; line-height: 1.7; }
+.hh-tip a { color: #0a7fc4; font-weight: 800; }
+/* أسئلة شائعة */
+.hh-faq details { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; box-shadow: 0 3px 10px rgba(10,77,140,.08); }
+.hh-faq summary { font-weight: 800; color: #0a4d8c; cursor: pointer; }
+.hh-faq p { margin: 8px 0 0; line-height: 1.9; color: #355069; }
+/* حركة */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+/* ستيكي + تصفية + مشاركة + وصفة اليوم + موجات */
+.hh-cartbar { display: none; }
+@media (max-width: 699px) {
+  .hh-cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(90deg,#0a4d8c,#0a7fc4); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; height: 54px; box-shadow: 0 -4px 16px rgba(0,30,70,.25); }
+  .hh-cartbar svg { width: 22px; height: 22px; }
+  .hh-cartbar b { background: #29b6f6; color: #04264a; min-width: 24px; height: 24px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; padding: 0 6px; }
+  .hh-wafab { bottom: 66px; }
+  body { padding-bottom: 130px; }
+}
+.hh-filter { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; }
+.hh-filter button { flex: none; border: 1.5px solid #0a7fc4; background: #fff; color: #0a4d8c; font-family: inherit; font-weight: 800; font-size: 14px; padding: 7px 16px; border-radius: 20px; cursor: pointer; }
+.hh-filter button.on { background: #0a7fc4; color: #fff; }
+.hh-card[hidden] { display: none; }
+.hh-share { margin-top: 6px; background: transparent; border: 0; color: #0a7fc4; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; padding: 4px; }
+.hh-today { display: flex; flex-direction: column; gap: 6px; background: linear-gradient(135deg,#0a4d8c,#0a7fc4); color: #fff; border-radius: 16px; padding: 18px; text-decoration: none; box-shadow: 0 6px 18px rgba(10,77,140,.25); }
+.hh-today b { font-size: 19px; } .hh-today span { font-size: 14.5px; line-height: 1.8; opacity: .92; } .hh-today em { font-style: normal; font-weight: 800; color: #aee3ff; }
+.hh-wave { height: 26px; margin: 22px -16px 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'><path d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z' fill='%23cfe8f8'/></svg>") repeat-x center / 120px 14px; opacity: .8; }
+html, body { overflow-x: hidden; }
