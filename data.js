@@ -148,10 +148,10 @@ const SITE_DATA = {
   // ===== أقسام جاهزة لكن مقفولة (enabled: false) لحد ما يتأكد النشر =====
   // قبل/بعد: حط صورتين في assets/ba/ واكتب أسماءهم هنا وغيّر enabled إلى true
   beforeAfter: {
-    enabled: false,
+    enabled: true,
     title: "الفرق واضح مع الحرمين",
-    beforeImage: "",
-    afterImage: "",
+    beforeImage: "../ba-before.webp",
+    afterImage: "../ba-after.webp",
     beforeLabel: "بدون الحرمين ❌",
     afterLabel: "مع الحرمين ✅",
   },
