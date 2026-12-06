@@ -190,7 +190,7 @@ function startSlider() {
 /* ---------- صفحة المنتجات ---------- */
 function productCards() {
   return D.products.filter((p) => p.available).map((p) => `
-    <article class="hh-card">
+    <article class="hh-card" id="prod-${esc(p.id)}">
       <div class="thumb">
         ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
       </div>
@@ -450,6 +450,13 @@ function homeExtras() {
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد" />
       </div></section>`;
   }
+  const ft = D.featured;
+  if (ft && ft.enabled && ft.items && ft.items.length) {
+    h += `<section class="hh-sec"><h2>${esc(ft.title)}</h2>
+      <div class="hh-feat">${ft.items.map(p => `
+        <a class="hh-fcard" href="${esc(p.link || "#/shop")}"><img src="assets/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="720" height="720" /><b>${esc(p.name)}</b></a>`).join("")}
+      </div></section>`;
+  }
   const rv = D.reviews;
   if (rv && rv.enabled && rv.items && rv.items.length) {
     h += `<section class="hh-sec"><h2>${esc(rv.title)}</h2>
@@ -554,6 +561,7 @@ function route() {
 
   if (h === "#/" || h === "#") viewHome();
   else if (h === "#/shop") viewShop();
+  else if (h.startsWith("#/shop/")) { viewShop(); setTimeout(() => { const el = document.getElementById("prod-" + h.split("/")[2]); if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("hh-hl"); } }, 150); }
   else if (h === "#/cart") viewCart();
   else if (h === "#/locations") viewLocations();
   else if (h.startsWith("#/locations/")) viewLocationGroup(h.split("/")[2]);

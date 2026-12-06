@@ -43,6 +43,8 @@ const SITE_DATA = {
     { id: "p10", name: "برجر جمبري",                  desc: "", weight: "", price: 0, image: "burger-gambari.webp",   available: true },
     { id: "p11", name: "برجر ميكس سمك",               desc: "", weight: "", price: 0, image: "burger-mix-fish.webp",  available: true },
     { id: "p12", name: "برجر تونة",                   desc: "", weight: "", price: 0, image: "burger-tuna.webp",      available: true },
+    { id: "p13", name: "سمك بريون مجمد",             desc: "", weight: "", price: 0, image: "../feat-bryon.webp",   available: true },
+    { id: "p14", name: "بطارخ بوري بلدي فريش",        desc: "", weight: "", price: 0, image: "../feat-bottarga.webp", available: true },
   ],
 
   // فيديوهات الصفحة الرئيسية
@@ -148,26 +150,40 @@ const SITE_DATA = {
   beforeAfter: {
     enabled: false,
     title: "الفرق واضح مع الحرمين",
-    beforeImage: "",   // مثال: "before.webp"
-    afterImage: "",    // مثال: "after.webp"
+    beforeImage: "",
+    afterImage: "",
     beforeLabel: "بدون الحرمين ❌",
     afterLabel: "مع الحرمين ✅",
   },
 
-  // آراء العملاء — بيانات تجريبية: غيّرها بآراء حقيقية قبل التفعيل
+  // المنتجات الأكثر شهرة
+  featured: {
+    enabled: true,
+    title: "المنتجات الأكثر شهرة لعملاء الحرمين",
+    items: [
+      { name: "سمك سالمون مجمد", image: "feat-salmon.webp", link: "#/shop/p7" },
+      { name: "سمك بريون مجمد", image: "feat-bryon.webp", link: "#/shop/p13" },
+      { name: "طاجن سي فود", image: "feat-tagine.webp", link: "#/shop/p9" },
+      { name: "جمبري بلدي لحم", image: "feat-shrimp.webp", link: "#/shop/p6" },
+      { name: "بطارخ بوري بلدي فريش", image: "feat-bottarga.webp", link: "#/shop/p14" },
+    ],
+  },
+
+    // آراء العملاء — بيانات تجريبية: غيّرها بآراء حقيقية قبل التفعيل
   reviews: {
-    enabled: false,
+    enabled: true,
     title: "آراء عملائنا",
     items: [
-      { name: "اسم العميل 1", product: "اسم المنتج", stars: 5, text: "رأي تجريبي: هيتم استبداله برأي حقيقي من عميل." },
-      { name: "اسم العميل 2", product: "اسم المنتج", stars: 5, text: "رأي تجريبي: هيتم استبداله برأي حقيقي من عميل." },
-      { name: "اسم العميل 3", product: "اسم المنتج", stars: 4, text: "رأي تجريبي: هيتم استبداله برأي حقيقي من عميل." },
+      { name: "Ziad Ali", product: "كاليماري بلدي مجمد — حلقات", stars: 5, text: "الكاليماري طازة جداً وبيطلع طري ومقرمش في القلي. الجودة ممتازة." },
+      { name: "Mohamed Khaled", product: "جمبري بلدي لحم — ميكس", stars: 5, text: "الجمبري نضيف ومتنضف كويس، والتغليف محكم ووصلني متجمد زي ما هو." },
+      { name: "Aliaa Ziad", product: "سمك سالمون مجمد", stars: 4, text: "السالمون طعمه حلو وطازج، والتغليف محترم. جربته في الفرن وطلع تحفة." },
+      { name: "Saad Abou Malek", product: "سبيط بلدي مجمد — شرائح", stars: 5, text: "السبيط شرائح جاهزة وفرّت عليا وقت، والجودة عالية والطزاجة واضحة." },
     ],
   },
 
   // الوصفات
   recipes: {
-    enabled: false,
+    enabled: true,
     title: "وصفات تسهّل عليك الطبخ مع الحرمين",
     items: [
       {
