@@ -1,0 +1,364 @@
+/* ============================================================
+   موقع الحرمين — منطق الصفحات (لا يحتاج تعديل عند تغيير المحتوى
+   — المحتوى كله في data.js)
+   ============================================================ */
+
+const D = SITE_DATA;
+const app = document.getElementById("app");
+
+/* أيقونات SVG ثابتة (بتظهر مظبوطة على كل الأجهزة) */
+const IC = {
+  cart: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  box: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>',
+  fish: '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6c4 0 7.5 3 9 6-1.5 3-5 6-9 6-5.5 0-9-6-9-6z"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><path d="M3 12l3-2.5M3 12l3 2.5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 8l6 4-6 4z"/></svg>',
+};
+
+/* ---------- السلة (تحفظ على جهاز العميل) ---------- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("hh_cart") || "{}"); } catch (e) { cart = {}; }
+
+function saveCart() {
+  localStorage.setItem("hh_cart", JSON.stringify(cart));
+  renderCartCount();
+}
+
+function cartCountTotal() {
+  return Object.values(cart).reduce((a, b) => a + b, 0);
+}
+
+function cartPriceTotal() {
+  return Object.entries(cart).reduce((sum, [id, q]) => {
+    const p = D.products.find((x) => x.id === id);
+    return p ? sum + p.price * q : sum;
+  }, 0);
+}
+
+function renderCartCount() {
+  document.getElementById("cartCount").textContent = cartCountTotal();
+}
+
+function priceText(p) {
+  return p > 0 ? p + " ج.م" : "";
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ---------- الصفحة الرئيسية ---------- */
+function viewHome() {
+  const slides = D.banners.map((b, i) => `
+    <div class="hh-slide g${i % 3}${b.image ? " img" : ""}${i === 0 ? " active" : ""}" ${b.image ? `style="background-image:url('assets/banners/${esc(b.image)}')"` : ""}>
+      <h1>${esc(b.title)}</h1>
+      <p>${esc(b.subtitle)}</p>
+    </div>`).join("");
+
+  const dots = D.banners.map((_, i) =>
+    `<button aria-label="بانر ${i + 1}" class="${i === 0 ? "on" : ""}" onclick="goSlide(${i})"></button>`).join("");
+
+  const videos = D.videos.map((v) => `
+    <figure class="hh-video">
+      ${v.src
+        ? `<video controls autoplay muted loop playsinline preload="metadata" src="assets/videos/${esc(v.src)}"></video>`
+        : `<div class="ph"><span class="play">${IC.play}</span><span>الفيديو هيتضاف هنا</span></div>`}
+      <figcaption>${esc(v.title)}</figcaption>
+    </figure>`).join("");
+
+  app.innerHTML = `
+    <section class="hh-hero">
+      <div id="hhSlides">${slides}</div>
+      <div class="hh-dots" id="hhDots">${dots}</div>
+    </section>
+
+    <div class="wrap">
+      <nav class="hh-actions">
+        <a class="hh-action" href="#/shop">
+          <span class="ic">${IC.cart}</span><b>اطلب أونلاين<br />منتجاتك</b>
+        </a>
+        <a class="hh-action" href="#/locations">
+          <span class="ic">${IC.pin}</span><b>أماكن توفر<br />منتجاتنا</b>
+        </a>
+        <a class="hh-action" href="#/wholesale">
+          <span class="ic">${IC.box}</span><b>لطلبيات<br />الجملة</b>
+        </a>
+      </nav>
+
+      <section class="hh-sec">
+        <h2>فيديوهات</h2>
+        ${videos}
+      </section>
+
+      <section class="hh-sec">
+        <h2>تابعنا وتواصل معانا</h2>
+        <div class="hh-social">
+          <a class="hh-soc fb" href="${esc(D.brand.facebook)}" target="_blank" rel="noopener">
+            <span class="ic">f</span>
+            <span>تابعنا على الفيسبوك<small>Follow us on Facebook</small></span>
+          </a>
+          <a class="hh-soc ig" href="${esc(D.brand.instagram)}" target="_blank" rel="noopener">
+            <span class="ic">📷</span>
+            <span>تابعنا على الانستجرام<small>Follow us on Instagram</small></span>
+          </a>
+          <a class="hh-soc wa" href="https://wa.me/${esc(D.brand.phoneIntl)}" target="_blank" rel="noopener">
+            <span class="ic">${IC.chat}</span>
+            <span>تواصل معانا واتساب أو اتصال<small>${esc(D.brand.phoneDisplay)}</small></span>
+          </a>
+        </div>
+      </section>
+    </div>`;
+
+  startSlider();
+}
+
+/* ---------- سلايدر البانرات ---------- */
+let slideIdx = 0, slideTimer = null;
+
+function goSlide(i) {
+  const slides = document.querySelectorAll(".hh-slide");
+  const dots = document.querySelectorAll(".hh-dots button");
+  if (!slides.length) return;
+  slideIdx = (i + slides.length) % slides.length;
+  slides.forEach((s, j) => s.classList.toggle("active", j === slideIdx));
+  dots.forEach((d, j) => d.classList.toggle("on", j === slideIdx));
+}
+
+function startSlider() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => goSlide(slideIdx + 1), 4000);
+}
+
+/* ---------- صفحة المنتجات ---------- */
+function viewShop() {
+  const cards = D.products.filter((p) => p.available).map((p) => `
+    <article class="hh-card">
+      <div class="thumb">
+        ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
+      </div>
+      <div class="body">
+        <b>${esc(p.name)}</b>
+        ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ""}
+        ${p.weight || p.price > 0 ? `<div class="meta">
+          ${p.weight ? `<span class="w">${esc(p.weight)}</span>` : `<span></span>`}
+          ${p.price > 0 ? `<span class="p">${priceText(p.price)}</span>` : ""}
+        </div>` : ""}
+        <button class="hh-add" id="add-${esc(p.id)}" onclick="addToCart('${esc(p.id)}')">أضف للسلة</button>
+      </div>
+    </article>`).join("");
+
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>اطلب أونلاين منتجاتك</h2>
+        <div class="hh-grid">${cards}</div>
+        <p class="hh-hint">اختار منتجاتك وبعدين افتح السلة وسجّل طلبك — الطلب بيوصلنا واتساب مباشرة.</p>
+      </section>
+    </div>`;
+}
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  saveCart();
+  const btn = document.getElementById("add-" + id);
+  if (btn) {
+    btn.classList.add("added");
+    btn.textContent = "اتضاف للسلة ✓";
+    setTimeout(() => { btn.classList.remove("added"); btn.textContent = "أضف للسلة"; }, 1200);
+  }
+}
+
+/* ---------- صفحة السلة ---------- */
+function viewCart() {
+  const items = Object.entries(cart)
+    .map(([id, q]) => ({ p: D.products.find((x) => x.id === id), q }))
+    .filter((x) => x.p && x.q > 0);
+
+  if (!items.length) {
+    app.innerHTML = `
+      <div class="wrap">
+        <div class="hh-empty">
+          <div class="big">${IC.cart}</div>
+          <p>السلة فاضية لسه.</p>
+          <p style="margin-top:14px"><a class="hh-cta" href="#/shop">اتصفح المنتجات</a></p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const rows = items.map(({ p, q }) => `
+    <div class="hh-citem">
+      <div class="nm">
+        <b>${esc(p.name)}</b>
+        <span>${[p.weight, priceText(p.price)].filter(Boolean).join(" · ")}</span>
+      </div>
+      <div class="hh-qty">
+        <button onclick="changeQty('${esc(p.id)}', 1)" aria-label="زيادة">+</button>
+        <span class="q">${q}</span>
+        <button onclick="changeQty('${esc(p.id)}', -1)" aria-label="تقليل">−</button>
+      </div>
+      <div class="pr">${p.price > 0 ? (p.price * q) + " ج.م" : "—"}</div>
+    </div>`).join("");
+
+  const total = cartPriceTotal();
+
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>سلة المشتريات</h2>
+        ${rows}
+        ${total > 0 ? `<div class="hh-total"><span>الإجمالي</span><span>${total} ج.م</span></div>` : ""}
+
+        <h2>بياناتك لتوصيل الطلب</h2>
+        <form class="hh-form" onsubmit="return false;">
+          <div>
+            <label for="fName">الاسم</label>
+            <input id="fName" type="text" placeholder="اكتب اسمك" autocomplete="name" />
+          </div>
+          <div>
+            <label for="fPhone">رقم الموبايل</label>
+            <input id="fPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" />
+          </div>
+          <div>
+            <label for="fAddr">العنوان بالتفصيل</label>
+            <textarea id="fAddr" placeholder="المنطقة، الشارع، رقم العمارة والشقة"></textarea>
+          </div>
+        </form>
+
+        <button class="hh-order" onclick="submitOrder()">${IC.chat} سجّل طلبك عبر واتساب</button>
+        <p class="hh-hint">أول ما تضغط، هيتحوّل طلبك كاملًا (المنتجات + بياناتك) في رسالة واتساب لرقمنا ${esc(D.brand.phoneDisplay)} — دوس إرسال بس.</p>
+      </section>
+    </div>`;
+}
+
+function changeQty(id, d) {
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart();
+  viewCart();
+}
+
+function submitOrder() {
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const addr = document.getElementById("fAddr").value.trim();
+
+  if (!name || !phone || !addr) {
+    alert("لو سمحت اكتب الاسم ورقم الموبايل والعنوان قبل تسجيل الطلب 🙏");
+    return;
+  }
+
+  const items = Object.entries(cart)
+    .map(([id, q]) => ({ p: D.products.find((x) => x.id === id), q }))
+    .filter((x) => x.p && x.q > 0);
+  if (!items.length) return;
+
+  const lines = [
+    "🧾 طلب جديد من موقع الحرمين",
+    "———————————",
+    ...items.map(({ p, q }, i) =>
+      `${i + 1}) ${p.name}${p.weight ? " (" + p.weight + ")" : ""} × ${q}${p.price > 0 ? " = " + p.price * q + " ج.م" : ""}`),
+    "———————————",
+    cartPriceTotal() > 0 ? `الإجمالي: ${cartPriceTotal()} ج.م` : "الأسعار تُؤكَّد عند التواصل",
+    "",
+    `👤 الاسم: ${name}`,
+    `📱 الموبايل: ${phone}`,
+    `📍 العنوان: ${addr}`,
+  ];
+
+  const url = "https://wa.me/" + D.brand.phoneIntl + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank", "noopener");
+}
+
+/* ---------- أماكن التوفر ---------- */
+function viewLocations() {
+  const groups = D.locationGroups.map((g) => `
+    <a class="hh-group" href="#/locations/${esc(g.id)}">
+      <span class="pin">${IC.pin}</span> ${esc(g.name)} <span class="arrow">‹</span>
+    </a>`).join("");
+
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>أماكن توفر منتجاتنا</h2>
+        <p class="hh-hint" style="text-align:right;margin-bottom:12px">منتجات الحرمين متوفرة في الهايبرات والمحلات داخل الإسكندرية — اختار المجموعة الأقرب ليك:</p>
+        <div class="hh-groups">${groups}</div>
+      </section>
+    </div>`;
+}
+
+function viewLocationGroup(id) {
+  const g = D.locationGroups.find((x) => x.id === id);
+  if (!g) return viewLocations();
+
+  // تجميع المحلات تحت كل منطقة
+  const byArea = [];
+  g.stores.forEach((s) => {
+    const last = byArea[byArea.length - 1];
+    if (last && last.area === s.area) last.items.push(s);
+    else byArea.push({ area: s.area, items: [s] });
+  });
+  const stores = byArea.map((grp) => `
+    <h3 class="hh-area">${IC.pin} ${esc(grp.area)}</h3>
+    ${grp.items.map((s) => `
+    <div class="hh-store">
+      <b>${esc(s.shop)}</b>
+      <span class="addr">${esc(s.address)}</span>
+    </div>`).join("")}`).join("");
+
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>${esc(g.name)}</h2>
+        ${stores}
+        <p style="margin-top:10px"><a class="hh-cta" href="#/locations">‹ كل المجموعات</a></p>
+      </section>
+    </div>`;
+}
+
+/* ---------- الجملة ---------- */
+function viewWholesale() {
+  const w = D.wholesale;
+  app.innerHTML = `
+    <div class="wrap">
+      <section class="hh-sec">
+        <h2>${esc(w.title)}</h2>
+        <figure class="hh-whero">
+          <img src="assets/${esc(w.image)}" alt="طلبات الجملة - الحرمين" />
+          <figcaption class="hh-whero-txt">
+            <b>لطلبيات الجملة</b>
+            <span>للاتصال وحجز طلبياتك</span>
+            <a class="hh-wphone" href="tel:+${esc(D.brand.phoneIntl)}" dir="ltr">${esc(w.phoneDisplay)}</a>
+          </figcaption>
+        </figure>
+        <p class="hh-hint" style="margin:12px 0">${esc(w.text)}</p>
+        <p style="text-align:center"><a class="hh-cta" href="https://wa.me/${esc(D.brand.phoneIntl)}?text=${encodeURIComponent("استفسار عن طلبيات الجملة")}" target="_blank" rel="noopener">${IC.chat} كلمنا واتساب</a></p>
+      </section>
+    </div>`;
+}
+
+/* ---------- الراوتر ---------- */
+function route() {
+  clearInterval(slideTimer);
+  const h = location.hash || "#/";
+  window.scrollTo(0, 0);
+
+  if (h === "#/" || h === "#") viewHome();
+  else if (h === "#/shop") viewShop();
+  else if (h === "#/cart") viewCart();
+  else if (h === "#/locations") viewLocations();
+  else if (h.startsWith("#/locations/")) viewLocationGroup(h.split("/")[2]);
+  else if (h === "#/wholesale") viewWholesale();
+  else viewHome();
+
+  renderCartCount();
+}
+
+window.addEventListener("hashchange", route);
+route();
+
+/* تعبئة اسم البراند من البيانات */
+document.getElementById("brandName").textContent = D.brand.nameAr;
+document.getElementById("brandNameEn").textContent = D.brand.nameEn;
+document.getElementById("footBrand").textContent = D.brand.nameAr + " — " + D.brand.nameEn;
