@@ -36,7 +36,7 @@ const SITE_DATA = {
     { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "400 جرام",      price: 300, image: "sabit-kamel.webp",      available: true },
     { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "300 جرام",      price: 300, image: "sabit-sharaeh.webp",    available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "sabit-salsa" },
     { id: "p5",  name: "بيض سبيط بلدي مجمد",        desc: "", weight: "200 جرام",      price: 220, image: "sabit-beed.webp",       available: true },
-    { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.webp", available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "gambari-tome" },
+    { id: "p6",  name: "جمبري بلدي مقشر ميكس",       desc: "", weight: "300 جرام",      price: 300, image: "gambari-lahm-mix.webp", available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "gambari-tome" },
     { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.webp",           available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "salmon-oven" },
     { id: "p8",  name: "شوربة سي فود",                desc: "", weight: "",      price: 0, image: "shorbet-seafood.webp",  available: true },
     { id: "p9",  name: "طاجن سي فود",                 desc: "", weight: "",      price: 0, image: "tagen-seafood.webp",    available: true },
@@ -164,7 +164,7 @@ const SITE_DATA = {
       { name: "سمك سالمون مجمد", image: "feat-salmon.webp", link: "#/shop/p7" },
       { name: "سمك بريون مجمد", image: "feat-bryon.webp", link: "#/shop/p13" },
       { name: "طاجن سي فود", image: "feat-tagine.webp", link: "#/shop/p9" },
-      { name: "جمبري بلدي لحم", image: "feat-shrimp.webp", link: "#/shop/p6" },
+      { name: "جمبري بلدي مقشر", image: "feat-shrimp.webp", link: "#/shop/p6" },
       { name: "بطارخ بوري بلدي فريش", image: "feat-bottarga.webp", link: "#/shop/p14" },
     ],
   },
@@ -175,7 +175,7 @@ const SITE_DATA = {
     title: "آراء عملائنا",
     items: [
       { name: "Ziad Ali", product: "كاليماري بلدي مجمد — حلقات", stars: 5, text: "الكاليماري طازة جداً وبيطلع طري ومقرمش في القلي. الجودة ممتازة." },
-      { name: "Mohamed Khaled", product: "جمبري بلدي لحم — ميكس", stars: 5, text: "الجمبري نضيف ومتنضف كويس، والتغليف محكم ووصلني متجمد زي ما هو." },
+      { name: "Mohamed Khaled", product: "جمبري بلدي مقشر ميكس", stars: 5, text: "الجمبري نضيف ومتنضف كويس، والتغليف محكم ووصلني متجمد زي ما هو." },
       { name: "Aliaa Ziad", product: "سمك سالمون مجمد", stars: 4, text: "السالمون طعمه حلو وطازج، والتغليف محترم. جربته في الفرن وطلع تحفة." },
       { name: "Saad Abou Malek", product: "سبيط بلدي مجمد — شرائح", stars: 5, text: "السبيط شرائح جاهزة وفرّت عليا وقت، والجودة عالية والطزاجة واضحة." },
     ],
@@ -194,7 +194,7 @@ const SITE_DATA = {
         tip: "الكاليماري لو اتقلى كتير بيبقى ناشف. دقيقتين كفاية، ومتزحمش الطاسة."
       },
       {
-        id: "gambari-tome", title: "جمبري بالثوم والزبدة", product: "جمبري بلدي لحم — ميكس",
+        id: "gambari-tome", title: "جمبري بالثوم والزبدة", product: "جمبري بلدي مقشر ميكس",
         intro: "طبق جمبري بسيط بيخلص في 10 دقايق وبطعم الثوم المحمّر.",
         ingredients: ["جمبري لحم مجمد (بعد ما يتفك)", "4 فصوص ثوم مفرومة", "ملعقتين كبار زبدة", "ملعقة زيت", "عصير نص ليمونة", "ملح وفلفل وشوية كمون", "بقدونس مفروم"],
         steps: ["فك الجمبري وصفّيه وناشفه كويس.", "سخّن الزيت والزبدة في طاسة على نار عالية.", "حط الثوم وقلّب نص دقيقة من غير ما يحترق.", "ضيف الجمبري والتوابل وقلّب 3 إلى 4 دقايق لحد ما يتغير لونه.", "اطفي النار، ضيف الليمون والبقدونس وقدّمه مع رز أو عيش."],
