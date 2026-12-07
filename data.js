@@ -31,8 +31,8 @@ const SITE_DATA = {
   // image: اسم ملف الصورة داخل assets/products
   // available: خليه false لو المنتج نفد مؤقتًا
   products: [
-    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "",      price: 0, image: "kalamari-hal2at.webp",  available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "kalamari-mo2ale" },
-    { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "",      price: 0, image: "kalamari-aqma3.webp",   available: true },
+    { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "200 جرام",      price: 180, image: "kalamari-hal2at.webp",  available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "kalamari-mo2ale" },
+    { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "210 جرام",      price: 300, image: "kalamari-aqma3.webp",   available: true },
     { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "",      price: 0, image: "sabit-kamel.webp",      available: true },
     { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.webp",    available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "sabit-salsa" },
     { id: "p5",  name: "سبيط بلدي مجمد — بيض",        desc: "", weight: "",      price: 0, image: "sabit-beed.webp",       available: true },
