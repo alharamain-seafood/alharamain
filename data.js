@@ -33,9 +33,9 @@ const SITE_DATA = {
   products: [
     { id: "p1",  name: "كاليماري بلدي مجمد — حلقات",  desc: "", weight: "200 جرام",      price: 180, image: "kalamari-hal2at.webp",  available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "kalamari-mo2ale" },
     { id: "p2",  name: "كاليماري بلدي مجمد — أقماع",  desc: "", weight: "210 جرام",      price: 300, image: "kalamari-aqma3.webp",   available: true },
-    { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "",      price: 0, image: "sabit-kamel.webp",      available: true },
-    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "",      price: 0, image: "sabit-sharaeh.webp",    available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "sabit-salsa" },
-    { id: "p5",  name: "سبيط بلدي مجمد — بيض",        desc: "", weight: "",      price: 0, image: "sabit-beed.webp",       available: true },
+    { id: "p3",  name: "سبيط بلدي مجمد — كامل",       desc: "", weight: "400 جرام",      price: 300, image: "sabit-kamel.webp",      available: true },
+    { id: "p4",  name: "سبيط بلدي مجمد — شرائح",      desc: "", weight: "300 جرام",      price: 300, image: "sabit-sharaeh.webp",    available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "sabit-salsa" },
+    { id: "p5",  name: "بيض سبيط بلدي مجمد",        desc: "", weight: "200 جرام",      price: 220, image: "sabit-beed.webp",       available: true },
     { id: "p6",  name: "جمبري بلدي لحم — ميكس",       desc: "", weight: "",      price: 0, image: "gambari-lahm-mix.webp", available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "gambari-tome" },
     { id: "p7",  name: "سمك سالمون مجمد",             desc: "", weight: "", price: 0, image: "salmon.webp",           available: true, tip: "فكّه في التلاجة من الليلة اللي قبلها", recipe: "salmon-oven" },
     { id: "p8",  name: "شوربة سي فود",                desc: "", weight: "",      price: 0, image: "shorbet-seafood.webp",  available: true },
