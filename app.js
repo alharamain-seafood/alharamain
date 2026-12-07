@@ -224,11 +224,11 @@ function shareProduct(id) {
 function productCards() {
   return D.products.filter((p) => p.available).map((p) => `
     <article class="hh-card" id="prod-${esc(p.id)}" data-cats="${prodCats(p)}">
-      <div class="thumb">
+      <a class="thumb" href="#/product/${esc(p.id)}">
         ${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}
-      </div>
+      </a>
       <div class="body">
-        <b>${esc(p.name)}</b>
+        <b><a class="hh-plink" href="#/product/${esc(p.id)}">${esc(p.name)}</a></b>
         ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ""}
         ${p.weight || p.price > 0 ? `<div class="meta">
           ${p.weight ? `<span class="w">${esc(p.weight)}</span>` : `<span></span>`}
@@ -239,6 +239,31 @@ function productCards() {
         <button class="hh-share" onclick="shareProduct('${esc(p.id)}')">شارك المنتج</button>
       </div>
     </article>`).join("");
+}
+
+
+/* ---------- صفحة المنتج ---------- */
+function viewProduct(id) {
+  const p = D.products.find((x) => x.id === id && x.available);
+  if (!p) { location.hash = "#/shop"; return; }
+  const facts = (p.facts || []).map((f) => `<div class="pd-row"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join("");
+  app.innerHTML = `
+    <div class="wrap">
+      <a class="pd-back" href="#/shop">&rarr; كل المنتجات</a>
+      <article class="pd">
+        <div class="pd-img">${p.image ? `<img src="assets/products/${esc(p.image)}" alt="${esc(p.name)}" />` : `${IC.fish}<span class="soon">الصورة قريبًا</span>`}</div>
+        <h1 class="pd-name">${esc(p.name)}</h1>
+        ${p.weight || p.price > 0 ? `<div class="pd-meta">
+          ${p.price > 0 ? `<div class="pd-price"><small>السعر</small>${priceText(p.price)}</div>` : ""}
+          ${p.weight ? `<div class="pd-weight"><small>الوزن</small>${esc(p.weight)}</div>` : ""}
+        </div>` : ""}
+        ${p.about ? `<p class="pd-about">${esc(p.about)}</p>` : ""}
+        ${facts ? `<div class="pd-facts"><h3>بيانات من العبوة</h3>${facts}</div>` : ""}
+        ${p.tip ? `<div class="hh-tip">${esc(p.tip)}${p.recipe ? ` · <a href="#/recipe/${esc(p.recipe)}">الوصفة</a>` : ""}</div>` : ""}
+        <button class="hh-add" id="add-${esc(p.id)}" onclick="addToCart('${esc(p.id)}')">أضف للسلة</button>
+        <button class="hh-share" onclick="shareProduct('${esc(p.id)}')">شارك المنتج</button>
+      </article>
+    </div>`;
 }
 
 function viewShop() {
@@ -617,7 +642,8 @@ function route() {
 
   if (h === "#/" || h === "#") viewHome();
   else if (h === "#/shop") viewShop();
-  else if (h.startsWith("#/shop/")) { viewShop(); setTimeout(() => { const el = document.getElementById("prod-" + h.split("/")[2]); if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("hh-hl"); } }, 150); }
+  else if (h.startsWith("#/product/")) viewProduct(h.split("/")[2]);
+  else if (h.startsWith("#/shop/")) viewProduct(h.split("/")[2]);
   else if (h === "#/cart") viewCart();
   else if (h === "#/locations") viewLocations();
   else if (h.startsWith("#/locations/")) viewLocationGroup(h.split("/")[2]);
@@ -629,7 +655,7 @@ function route() {
   else viewHome();
 
   const hb = document.getElementById("homeBtn");
-  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|cart|locations|wholesale|about|contact|recipes|recipe)/.test(h));
+  if (hb) hb.hidden = (h === "#/" || h === "#" || !/^#\/(shop|product|cart|locations|wholesale|about|contact|recipes|recipe)/.test(h));
   renderCartCount();
 }
 

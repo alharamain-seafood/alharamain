@@ -459,3 +459,24 @@ html, body { overflow-x: hidden; }
 .hh-boximg { aspect-ratio: 1 / 1; object-fit: cover; }
 .hh-box { margin-bottom: 20px; }
 .hh-box + .hh-actions { margin-top: 14px; }
+
+/* ---------- صفحة المنتج ---------- */
+.hh-card .thumb { display: block; color: inherit; }
+.hh-plink { color: inherit; text-decoration: none; }
+.pd-back { display: inline-block; margin: 14px 0 10px; color: var(--blue-700); font-weight: 700; text-decoration: none; }
+.pd { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; padding-bottom: 18px; margin-bottom: 24px; }
+.pd-img { background: var(--sand); text-align: center; min-height: 160px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--cyan); }
+.pd-img img { width: 100%; max-width: 520px; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+.pd-name { font-size: 22px; font-weight: 900; color: var(--blue-800); margin: 16px 18px 6px; line-height: 1.5; }
+.pd-meta { display: flex; gap: 12px; margin: 10px 18px; }
+.pd-meta > div { flex: 1; border-radius: 14px; padding: 10px 12px; text-align: center; font-weight: 900; }
+.pd-meta small { display: block; font-size: 12.5px; font-weight: 700; opacity: .75; margin-bottom: 2px; }
+.pd-price { background: linear-gradient(135deg, var(--blue-700), var(--blue-500)); color: var(--white); font-size: 28px; }
+.pd-weight { background: var(--cyan-soft); color: var(--blue-800); font-size: 24px; }
+.pd-about { margin: 12px 18px; font-size: 16px; line-height: 1.8; color: var(--ink); }
+.pd-facts { margin: 12px 18px; border: 1px solid #e3edf5; border-radius: 14px; overflow: hidden; }
+.pd-facts h3 { margin: 0; padding: 10px 14px; font-size: 15px; background: var(--sand); color: var(--blue-800); }
+.pd-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid #e3edf5; font-size: 14.5px; }
+.pd-row span { color: var(--muted); }
+.pd-row b { color: var(--ink); text-align: end; }
+.pd .hh-add, .pd .hh-share { margin: 12px 18px 0; width: calc(100% - 36px); display: block; }
