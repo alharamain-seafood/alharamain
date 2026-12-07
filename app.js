@@ -205,7 +205,7 @@ function featuredIds() {
 }
 function prodCats(p) {
   const c = [];
-  if (p.name.includes("سمك") || p.name.includes("سالمون") || p.name.includes("بريون")) c.push("fish");
+  if (p.name.includes("سمك") || p.name.includes("سالمون") || p.name.includes("بربون")) c.push("fish");
   if (p.name.includes("جمبري")) c.push("shrimp");
   if (p.name.includes("كاليماري")) c.push("cal");
   if (featuredIds().includes(p.id)) c.push("feat");
