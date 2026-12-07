@@ -42,8 +42,8 @@ const SITE_DATA = {
     { id: "p9",  name: "طاجن سي فود",                 desc: "", weight: "250 جرام",      price: 250, image: "tagen-seafood.webp",    available: true },
     { id: "p10", name: "برجر جمبري",                  desc: "", weight: "8 قطع", price: 360, image: "burger-gambari.webp",   available: true },
     { id: "p11", name: "برجر ميكس سمك",               desc: "", weight: "8 قطع (400 جرام)", price: 320, image: "burger-mix-fish.webp",  available: true },
-    { id: "p13", name: "سمك بريون مجمد",             desc: "", weight: "", price: 0, image: "../feat-bryon.webp",   available: true },
-    { id: "p14", name: "بطارخ بوري بلدي فريش",        desc: "", weight: "", price: 0, image: "../feat-bottarga.webp", available: true },
+    { id: "p13", name: "سمك بريون مجمد",             desc: "", weight: "1 كيلو", price: 300, image: "../feat-bryon.webp",   available: true },
+    { id: "p14", name: "بطارخ بوري بلدي فريش",        desc: "", weight: "250 جرام", price: 275, image: "../feat-bottarga.webp", available: true },
   ],
 
   // فيديوهات الصفحة الرئيسية
