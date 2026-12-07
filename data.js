@@ -46,6 +46,10 @@ const SITE_DATA = {
     { id: "p14", name: "بطارخ بوري بلدي فريش",        desc: "", weight: "250 جرام", price: 275, image: "../feat-bottarga.webp", available: true },
     { id: "p15", name: "سمك لوت بلدي جزل",          desc: "", weight: "500 جرام", price: 250, image: "../lot-gazal.webp", available: true },
     { id: "p16", name: "سمك موسى مجمد",              desc: "", weight: "500 جرام", price: 170, image: "../mousa.webp",     available: true },
+    { id: "p17", name: "لوت فيليه مجمد",             desc: "", weight: "250 جرام", price: 220, image: "../lot-fillet.webp", available: true },
+    { id: "p18", name: "فيليه سمك باسا مجمد — 500 جرام", desc: "", weight: "500 جرام", price: 125, image: "", available: true },
+    { id: "p19", name: "فيليه سمك باسا مجمد — 1 كيلو",   desc: "", weight: "1 كيلو",   price: 250, image: "", available: true },
+    { id: "p20", name: "سردين مجمد",                 desc: "", weight: "1 كيلو", price: 120, image: "", available: true },
   ],
 
   // فيديوهات الصفحة الرئيسية
