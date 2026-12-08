@@ -144,6 +144,16 @@ const SITE_DATA = {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8+%D8%AC%D9%86%D9%88%D8%A8+%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9+%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9+%D8%A8%D9%84%D9%88%D9%83+3+%D9%82%D8%B7%D8%B9%D8%AA%D9%8A+18+19",
   },
 
+  certs: {
+    title: "شهادات واعتمادات المصنع",
+    note: "صور الشهادات الأصلية قريبًا",
+    items: [
+      { name: "القائمة البيضاء", sub: "الهيئة القومية لسلامة الغذاء", num: "03.F.PP.83", main: true },
+      { name: "ISO 22000", sub: "سلامة الغذاء", num: "" },
+      { name: "ISO 9001", sub: "إدارة الجودة", num: "" },
+    ],
+  },
+
   wholesale: {
     title: "طلبات الجملة",
     image: "wholesale.webp",

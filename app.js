@@ -127,6 +127,7 @@ function viewHome() {
         </div>
       </section>
 
+      ${certsSection()}
       ${D.factory && D.factory.address ? `
       <section class="hh-sec">
         <h2>${esc(D.factory.title)}</h2>
@@ -459,6 +460,14 @@ function viewWholesale() {
 }
 
 /* ---------- نبذة عن المصنع ---------- */
+function certsSection() {
+  const c = D.certs; if (!c || !c.items) return "";
+  return `<section class="hh-sec hh-certs">
+    <h2>${esc(c.title)}</h2>
+    <div class="cert-grid">${c.items.map((i) => `<div class="cert${i.main ? " main" : ""}"><span class="ck">✓</span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.num ? `<em dir="ltr">${esc(i.num)}</em>` : ""}</div>`).join("")}</div>
+    ${c.note ? `<p class="cert-note">${esc(c.note)}</p>` : ""}
+  </section>`;
+}
 function viewAbout() {
   const f = D.factory;
   app.innerHTML = `
@@ -468,6 +477,7 @@ function viewAbout() {
         <div class="hh-about">
           ${(f.about || []).map((t) => `<p>${esc(t)}</p>`).join("")}
         </div>
+        ${certsSection()}
         <div class="hh-factory">
           <h3>${esc(f.title)}</h3>
           <p class="addr">${esc(f.address)}</p>
