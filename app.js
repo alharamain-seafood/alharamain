@@ -689,6 +689,23 @@ document.getElementById("footBrand").textContent = D.brand.nameAr + " — " + D.
   document.body.appendChild(b);
 })();
 
+/* إخفاء الزر العائم وقت ما الأسئلة الشائعة على الشاشة (عشان مبيغطيش الكروت) */
+(function () {
+  const b = document.querySelector(".hh-wafab");
+  if (!b || !("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { b.classList.toggle("away", e.isIntersecting); });
+  }, { threshold: 0 });
+  function hook() {
+    obs.disconnect();
+    b.classList.remove("away");
+    const fq = document.querySelector(".hh-faq");
+    if (fq) obs.observe(fq);
+  }
+  window.addEventListener("hashchange", function () { setTimeout(hook, 80); });
+  hook();
+})();
+
 /* شريط السلة السفلي (موبايل) */
 (function () {
   const b = document.createElement("a");
