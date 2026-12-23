@@ -332,7 +332,7 @@ function viewCart() {
         ${total > 0 ? `<div class="hh-total"><span>الإجمالي</span><span>${total} ج.م</span></div>` : ""}
 
         <h2>بياناتك لتوصيل الطلب</h2>
-        <p class="hh-hint">التوصيل خلال 48 ساعة، ومصاريف الشحن بتتحدد حسب المسافة وتبدأ من 30 جنيه.</p>
+        <p class="hh-hint" style="margin:0 0 16px;color:#33475c;font-size:13px;line-height:1.6">التوصيل خلال 48 ساعة، ومصاريف الشحن بتتحدد حسب المسافة وتبدأ من 30 جنيه.</p>
         <form class="hh-form" onsubmit="return false;">
           <div>
             <label for="fName">الاسم</label>
