@@ -51,6 +51,8 @@ const SITE_DATA = {
     { id: "p19", name: "فيليه سمك باسا مجمد — 1 كيلو",   desc: "", weight: "1 كيلو",   price: 250, image: "../pangasius.webp", available: true, about: "فيليه سمك باسا فيتنامي مجمد، عبوة 1 كيلو.", facts: [["الأصل","باسا فيتنامي"],["النوع","فيليه باسا إكسترا"],["الحالة","مجمد"]] },
     { id: "p20", name: "سردين مجمد",                 desc: "", weight: "1 كيلو", price: 120, image: "../sardine.webp", available: true, about: "سردين مجمد إكسترا.", facts: [["الأصل", "بلدي"], ["الحالة", "مجمد (Frozen Sardines)"]] },
     { id: "p21", name: "بطارخ بوري بلدي مملحة",      desc: "", weight: "250 جرام", price: 400, image: "../bottarga-salted.webp", available: true, about: "بطارخ بوري بلدي مملحة.", facts: [["الأصل", "بلدي"], ["الحالة", "مجمد"]] },
+  
+     { id: "p99", name: "منتج تجريبي", desc: "", weight: "500 جرام", price: 100, image: "../sardine.webp", available: true, about: "منتج تجريبي للشرح." },
   ],
 
   // فيديوهات الصفحة الرئيسية
