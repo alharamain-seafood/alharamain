@@ -52,8 +52,7 @@ const SITE_DATA = {
     { id: "p20", name: "سردين مجمد",                 desc: "", weight: "1 كيلو", price: 120, image: "../sardine.webp", available: true, about: "سردين مجمد إكسترا.", facts: [["الأصل", "بلدي"], ["الحالة", "مجمد (Frozen Sardines)"]] },
     { id: "p21", name: "بطارخ بوري بلدي مملحة",      desc: "", weight: "250 جرام", price: 400, image: "../bottarga-salted.webp", available: true, about: "بطارخ بوري بلدي مملحة.", facts: [["الأصل", "بلدي"], ["الحالة", "مجمد"]] },
   
-     { id: "p99", name: "منتج تجريبي", desc: "", weight: "500 جرام", price: 150, image: "../sardine.webp", available: true, about: "منتج تجريبي للشرح." },
-  ],
+       ],
 
   // فيديوهات الصفحة الرئيسية
   // src: اسم ملف الفيديو داخل assets/videos، أو null مؤقتًا (يظهر مكان محجوز)
